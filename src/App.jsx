@@ -32,16 +32,60 @@ const COUNTIES = [
 { name: "Napa", empl: 80300, empl_g: -2.6, wage_g: 4.3, msa: "Other", aww: 1382 },
 ];
 
-// Comparison metros — Q3 2025 QCEW data from national release & homepage
-// Wage growth: confirmed Q3 YoY from BLS. Employment: Q3 where available, else Q1 proxy.
+// Comparison metros — Q3 2025 QCEW data from BLS open data API
+// Employment = Sep 2025 (month3); Wages = Q3 2025 AWW YoY
 const COMPARISON_METROS = [
-{ name: "United States", empl_g: 0.1, wage_g: 4.7, flag: "national" },
-{ name: "New York", empl_g: 0.9, wage_g: 6.1, flag: "metro", note: "New York County" },
-{ name: "Los Angeles", empl_g: 0.0, wage_g: 3.3, flag: "metro", note: "LA County" },
-{ name: "Seattle", empl_g: 0.5, wage_g: 7.2, flag: "metro", note: "King County" },
-{ name: "Chicago", empl_g: 0.2, wage_g: 4.6, flag: "metro", note: "Cook County" },
-{ name: "Houston", empl_g: 0.5, wage_g: 2.4, flag: "metro", note: "Harris County" },
-{ name: "Phoenix", empl_g: 0.3, wage_g: 4.2, flag: "metro", note: "Maricopa County" },
+{ name: "United States", flag: "national", empl_g: 0.1, wage_g: 4.7 },
+{ name: "New York", flag: "metro", note: "NY-Newark-Jersey City MSA", counties: [
+  { name: "New York, NY", empl: 2472689, empl_g: 0.2, wage_g: 6.1, aww: 2837 },
+  { name: "Kings (Brooklyn), NY", empl: 903490, empl_g: -2.7, wage_g: 5.7, aww: 1214 },
+  { name: "Queens, NY", empl: 751351, empl_g: -3.8, wage_g: 5.3, aww: 1382 },
+  { name: "Suffolk, NY", empl: 694328, empl_g: 1.2, wage_g: 2.1, aww: 1559 },
+  { name: "Nassau, NY", empl: 638512, empl_g: 0.6, wage_g: 2.6, aww: 1451 },
+  { name: "Bergen, NJ", empl: 437172, empl_g: -0.6, wage_g: 4.4, aww: 1500 },
+  { name: "Westchester, NY", empl: 432676, empl_g: 0.3, wage_g: 0.4, aww: 1651 },
+  { name: "Middlesex, NJ", empl: 431798, empl_g: 0.2, wage_g: 4.8, aww: 1567 },
+  { name: "Bronx, NY", empl: 356605, empl_g: 6.8, wage_g: 1.1, aww: 1405 },
+  { name: "Essex, NJ", empl: 354163, empl_g: 0.8, wage_g: 3.1, aww: 1686 },
+  { name: "Morris, NJ", empl: 301543, empl_g: 0.6, wage_g: 3.7, aww: 1843 },
+  { name: "Monmouth, NJ", empl: 279475, empl_g: 1.1, wage_g: 3.3, aww: 1309 },
+  { name: "Hudson, NJ", empl: 271598, empl_g: -0.7, wage_g: 2.1, aww: 1720 },
+  { name: "Union, NJ", empl: 229498, empl_g: -0.4, wage_g: 1.1, aww: 1503 },
+  { name: "Ocean, NJ", empl: 196168, empl_g: 1.2, wage_g: 2.2, aww: 1087 },
+  { name: "Somerset, NJ", empl: 193784, empl_g: 1.2, wage_g: 7.8, aww: 2006 },
+  { name: "Passaic, NJ", empl: 174572, empl_g: 1.3, wage_g: 1.8, aww: 1191 },
+  { name: "Richmond (SI), NY", empl: 142907, empl_g: 4.7, wage_g: 4.9, aww: 1389 },
+]},
+{ name: "Los Angeles", flag: "metro", note: "LA-Long Beach-Anaheim MSA", counties: [
+  { name: "Los Angeles, CA", empl: 4517492, empl_g: 0.0, wage_g: 3.3, aww: 1578 },
+  { name: "Orange, CA", empl: 1661024, empl_g: 0.2, wage_g: 5.3, aww: 1579 },
+]},
+{ name: "Seattle", flag: "metro", note: "Seattle-Tacoma-Bellevue MSA", counties: [
+  { name: "King, WA", empl: 1443001, empl_g: -1.2, wage_g: 7.2, aww: 2635 },
+  { name: "Pierce, WA", empl: 339257, empl_g: 0.8, wage_g: 5.3, aww: 1419 },
+  { name: "Snohomish, WA", empl: 299711, empl_g: -0.6, wage_g: 6.2, aww: 1590 },
+]},
+{ name: "Chicago", flag: "metro", note: "Chicago-Naperville-Elgin MSA", counties: [
+  { name: "Cook, IL", empl: 2596443, empl_g: 0.6, wage_g: 4.6, aww: 1618 },
+  { name: "DuPage, IL", empl: 630053, empl_g: 0.9, wage_g: 3.3, aww: 1497 },
+  { name: "Lake, IL", empl: 327999, empl_g: -1.6, wage_g: 2.4, aww: 1603 },
+  { name: "Will, IL", empl: 270023, empl_g: 1.7, wage_g: 4.2, aww: 1181 },
+  { name: "Kane, IL", empl: 215085, empl_g: -1.0, wage_g: 4.4, aww: 1228 },
+  { name: "Lake, IN", empl: 193476, empl_g: 0.2, wage_g: 4.0, aww: 1193 },
+  { name: "McHenry, IL", empl: 99264, empl_g: 0.7, wage_g: 3.7, aww: 1074 },
+]},
+{ name: "Houston", flag: "metro", note: "Houston-Woodlands-Sugar Land MSA", counties: [
+  { name: "Harris, TX", empl: 2442010, empl_g: -0.2, wage_g: 2.4, aww: 1645 },
+  { name: "Fort Bend, TX", empl: 257694, empl_g: 2.3, wage_g: 4.5, aww: 1209 },
+  { name: "Montgomery, TX", empl: 233763, empl_g: 2.7, wage_g: 3.9, aww: 1343 },
+  { name: "Brazoria, TX", empl: 124586, empl_g: 1.1, wage_g: 5.7, aww: 1334 },
+  { name: "Galveston, TX", empl: 122820, empl_g: 0.9, wage_g: 4.5, aww: 1219 },
+  { name: "Liberty, TX", empl: 20353, empl_g: 0.9, wage_g: 4.7, aww: 1100 },
+]},
+{ name: "Phoenix", flag: "metro", note: "Phoenix-Mesa-Chandler MSA", counties: [
+  { name: "Maricopa, AZ", empl: 2274505, empl_g: -0.3, wage_g: 4.2, aww: 1419 },
+  { name: "Pinal, AZ", empl: 79601, empl_g: 1.9, wage_g: 4.3, aww: 1159 },
+]},
 ];
 
 const SCATTER = [
@@ -61,6 +105,14 @@ const PALETTES = {
 bayArea: { main: "#0f4c5c", accent: "#e36414", light: "#faf3eb", mid: "#9a8c74", card: "#fff", border: "#e2d9cc" },
 };
 const P = PALETTES.bayArea;
+
+function metroAgg(m) {
+  if (!m.counties) return { empl_g: m.empl_g, wage_g: m.wage_g, totalEmpl: null };
+  const totalEmpl = m.counties.reduce((s, c) => s + c.empl, 0);
+  const empl_g = m.counties.reduce((s, c) => s + c.empl * c.empl_g, 0) / totalEmpl;
+  const wage_g = m.counties.reduce((s, c) => s + c.empl * c.wage_g, 0) / totalEmpl;
+  return { empl_g: +empl_g.toFixed(2), wage_g: +wage_g.toFixed(2), totalEmpl };
+}
 
 const msaColors = { "SF": "#0f4c5c", "SJ": "#e36414", "Other": "#9a8c74" };
 const msaLabels = { "SF": "SF-Oakland-Berkeley", "SJ": "San Jose-Sunnyvale", "Other": "Broader Bay Area" };
@@ -128,6 +180,8 @@ const [tab, setTab] = useState("predictions");
 const [emplAdj, setEmplAdj] = useState(0);
 const [wageAdj, setWageAdj] = useState(0);
 const [highlightMetro, setHighlightMetro] = useState(null);
+const [expandedMetros, setExpandedMetros] = useState({});
+const toggleMetro = (name) => setExpandedMetros(prev => ({ ...prev, [name]: !prev[name] }));
 
 const predictions = useMemo(() => {
 const westBayCounties = COUNTIES.filter(c => ["San Francisco", "San Mateo", "Santa Clara"].includes(c.name));
@@ -227,31 +281,39 @@ return (
           <div style={{ marginBottom: 32 }}>
             <h2 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 24, fontWeight: 400, margin: "0 0 6px" }}>National & Metro Comparison</h2>
             <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 12, opacity: 0.5, margin: "0 0 14px", lineHeight: 1.5 }}>
-              Same model applied to Q3 2025 QCEW data for major metro primary counties.
+              Same model applied to Q3 2025 QCEW data, aggregated across constituent counties (employment-weighted).
             </p>
             <div style={{ background: "#fff", borderRadius: 12, border: `1px solid ${P.border}`, overflow: "hidden" }}>
               {COMPARISON_METROS.map((m, i) => {
-                const gdp = predict(m.empl_g, m.wage_g);
+                const agg = metroAgg(m);
+                const gdp = predict(agg.empl_g, agg.wage_g);
                 const isNational = m.flag === "national";
+                const hasCounties = !!m.counties;
+                const isExpanded = expandedMetros[m.name];
                 return (
-                  <div key={m.name} style={{
+                  <div key={m.name}>
+                  <div
+                    onClick={hasCounties ? () => toggleMetro(m.name) : undefined}
+                    style={{
                     display: "flex", alignItems: "center", justifyContent: "space-between",
                     padding: "12px 18px",
-                    borderBottom: i < COMPARISON_METROS.length - 1 ? `1px solid ${P.border}` : "none",
+                    borderBottom: (i < COMPARISON_METROS.length - 1 && !isExpanded) ? `1px solid ${P.border}` : "none",
                     background: isNational ? P.main + "08" : (i % 2 === 0 ? "#fff" : "#faf8f5"),
+                    cursor: hasCounties ? "pointer" : "default",
                   }}>
                     <div style={{ flex: 1.5 }}>
                       <div style={{ fontWeight: isNational ? 700 : 500, fontSize: 15, fontFamily: "'Instrument Serif', serif", color: P.main }}>
                         {isNational ? "🇺🇸 " : ""}{m.name}
+                        {hasCounties && <span style={{ fontSize: 11, opacity: 0.4, marginLeft: 6 }}>{isExpanded ? "▾" : "▸"}</span>}
                       </div>
-                      {m.note && <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.4 }}>{m.note}</div>}
+                      {m.note && <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.4 }}>{m.note}{agg.totalEmpl ? ` · ${m.counties.length} counties · ${(agg.totalEmpl / 1e6).toFixed(1)}M workers` : ""}</div>}
                     </div>
                     <div style={{ flex: 1, display: "flex", gap: 16, fontFamily: "'DM Mono', monospace", fontSize: 12 }}>
-                      <span style={{ color: m.empl_g >= 0 ? "#2d6a4f" : "#c1121f" }}>
-                        Empl {m.empl_g > 0 ? "+" : ""}{m.empl_g}%
+                      <span style={{ color: agg.empl_g >= 0 ? "#2d6a4f" : "#c1121f" }}>
+                        Empl {agg.empl_g > 0 ? "+" : ""}{agg.empl_g}%
                       </span>
                       <span style={{ color: "#2d6a4f" }}>
-                        Wage +{m.wage_g}%
+                        Wage +{agg.wage_g}%
                       </span>
                     </div>
                     <div style={{ minWidth: 70, textAlign: "right" }}>
@@ -264,11 +326,41 @@ return (
                       <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, opacity: 0.4 }}>est. GDP</div>
                     </div>
                   </div>
+                  {isExpanded && m.counties && m.counties.map((c, ci) => {
+                    const cGdp = predict(c.empl_g, c.wage_g);
+                    return (
+                      <div key={c.name} style={{
+                        display: "flex", alignItems: "center", justifyContent: "space-between",
+                        padding: "8px 18px 8px 36px",
+                        borderBottom: ci < m.counties.length - 1 ? `1px solid ${P.border}20` : (i < COMPARISON_METROS.length - 1 ? `1px solid ${P.border}` : "none"),
+                        background: "#faf8f5",
+                        fontSize: 11,
+                      }}>
+                        <div style={{ flex: 1.5, fontFamily: "'DM Mono', monospace", opacity: 0.7 }}>
+                          {c.name}
+                          <span style={{ opacity: 0.5, marginLeft: 8 }}>{(c.empl / 1e3).toFixed(0)}K</span>
+                        </div>
+                        <div style={{ flex: 1, display: "flex", gap: 16, fontFamily: "'DM Mono', monospace" }}>
+                          <span style={{ color: c.empl_g >= 0 ? "#2d6a4f" : "#c1121f" }}>
+                            {c.empl_g > 0 ? "+" : ""}{c.empl_g}%
+                          </span>
+                          <span style={{ color: "#2d6a4f" }}>
+                            +{c.wage_g}%
+                          </span>
+                        </div>
+                        <div style={{ minWidth: 70, textAlign: "right", fontFamily: "'DM Mono', monospace", fontWeight: 600,
+                          color: cGdp >= 2 ? "#2d6a4f" : cGdp >= 0 ? P.mid : "#c1121f" }}>
+                          {cGdp > 0 ? "+" : ""}{cGdp.toFixed(1)}%
+                        </div>
+                      </div>
+                    );
+                  })}
+                  </div>
                 );
               })}
             </div>
             <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.45, marginTop: 6, lineHeight: 1.5 }}>
-              Metro proxied by primary county. Wage growth is Q3 2025 YoY (BLS). Employment: Q3 where published, otherwise Q1 2025 proxy.
+              Metro figures are employment-weighted aggregates of constituent county QCEW data. Source: BLS QCEW Q3 2025 open data API. County-level GDP estimates are illustrative — the model is calibrated at the MSA level.
             </p>
           </div>
 

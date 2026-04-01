@@ -1,0 +1,40 @@
+fips,county,state,msa,month3_empl,empl_g,avg_wkly_wage,wage_g
+US000,United States,,National,155767691,0.1,1459,4.7
+36061,New York,NY,New York,2472689,0.2,2837,6.1
+36047,Kings (Brooklyn),NY,New York,903490,-2.7,1214,5.7
+36081,Queens,NY,New York,751351,-3.8,1382,5.3
+36005,Bronx,NY,New York,356605,6.8,1405,1.1
+36085,Richmond (Staten Island),NY,New York,142907,4.7,1389,4.9
+36119,Westchester,NY,New York,432676,0.3,1651,0.4
+36059,Nassau,NY,New York,638512,0.6,1451,2.6
+36103,Suffolk,NY,New York,694328,1.2,1559,2.1
+34003,Bergen,NJ,New York,437172,-0.6,1500,4.4
+34017,Hudson,NJ,New York,271598,-0.7,1720,2.1
+34013,Essex,NJ,New York,354163,0.8,1686,3.1
+34039,Union,NJ,New York,229498,-0.4,1503,1.1
+34023,Middlesex,NJ,New York,431798,0.2,1567,4.8
+34025,Monmouth,NJ,New York,279475,1.1,1309,3.3
+34027,Morris,NJ,New York,301543,0.6,1843,3.7
+34029,Ocean,NJ,New York,196168,1.2,1087,2.2
+34031,Passaic,NJ,New York,174572,1.3,1191,1.8
+34035,Somerset,NJ,New York,193784,1.2,2006,7.8
+06037,Los Angeles,CA,Los Angeles,4517492,0.0,1578,3.3
+06059,Orange,CA,Los Angeles,1661024,0.2,1579,5.3
+17031,Cook,IL,Chicago,2596443,0.6,1618,4.6
+17043,DuPage,IL,Chicago,630053,0.9,1497,3.3
+17097,Lake,IL,Chicago,327999,-1.6,1603,2.4
+17197,Will,IL,Chicago,270023,1.7,1181,4.2
+17089,Kane,IL,Chicago,215085,-1.0,1228,4.4
+17111,McHenry,IL,Chicago,99264,0.7,1074,3.7
+18089,Lake,IN,Chicago,193476,0.2,1193,4.0
+53033,King,WA,Seattle,1443001,-1.2,2635,7.2
+53061,Snohomish,WA,Seattle,299711,-0.6,1590,6.2
+53053,Pierce,WA,Seattle,339257,0.8,1419,5.3
+48201,Harris,TX,Houston,2442010,-0.2,1645,2.4
+48157,Fort Bend,TX,Houston,257694,2.3,1209,4.5
+48339,Montgomery,TX,Houston,233763,2.7,1343,3.9
+48039,Brazoria,TX,Houston,124586,1.1,1334,5.7
+48167,Galveston,TX,Houston,122820,0.9,1219,4.5
+48291,Liberty,TX,Houston,20353,0.9,1100,4.7
+04013,Maricopa,AZ,Phoenix,2274505,-0.3,1419,4.2
+04021,Pinal,AZ,Phoenix,79601,1.9,1159,4.3
