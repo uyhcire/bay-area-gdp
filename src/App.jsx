@@ -78,7 +78,7 @@ return (
 function PredictionCard({ name, data, color }) {
 const barW = Math.max(0, Math.min(100, (data.gdp_pred / 6) * 100));
 return (
-<div style={{ background: P.card, borderRadius: 12, padding: "20px 24px", border: `1px solid ${P.border}`, marginBottom: 12 }}>
+<div style={{ background: P.card, borderRadius: 12, padding: "20px 24px", border: `1px solid ${P.border}` }}>
 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 12 }}>
 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
 <div style={{ width: 10, height: 10, borderRadius: 3, background: color }} />
@@ -178,32 +178,36 @@ return (
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 
     {/* Header */}
-    <div style={{ background: P.main, padding: "32px 28px 24px", color: "#fff" }}>
-      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, textTransform: "uppercase", letterSpacing: 2, opacity: 0.5, marginBottom: 8 }}>QCEW → GDP Nowcast Model</div>
-      <h1 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 30, fontWeight: 400, margin: 0, lineHeight: 1.2 }}>
-        Bay Area GDP Growth Estimate, 2025
-      </h1>
-      <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.55, marginTop: 8, maxWidth: 580, lineHeight: 1.5 }}>
-        BEA metro GDP for 2025 won't be published until Dec 2, 2026. This model uses Q3 2025 QCEW wage & employment data (released Mar 10, 2026) with a nationwide regression (R² = 0.81, 338 obs, 26 metros, 2011–2024 excl. 2020) to nowcast real GDP growth. QCEW inputs are nominal; the model was trained against BEA real (chained-dollar) GDP.
-      </p>
+    <div style={{ background: P.main, padding: "32px 20px 24px", color: "#fff" }}>
+      <div className="header-inner">
+        <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, textTransform: "uppercase", letterSpacing: 2, opacity: 0.5, marginBottom: 8 }}>QCEW → GDP Nowcast Model</div>
+        <h1 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 30, fontWeight: 400, margin: 0, lineHeight: 1.2 }}>
+          Bay Area GDP Growth Estimate, 2025
+        </h1>
+        <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.55, marginTop: 8, maxWidth: 580, lineHeight: 1.5 }}>
+          BEA metro GDP for 2025 won't be published until Dec 2, 2026. This model uses Q3 2025 QCEW wage & employment data (released Mar 10, 2026) with a nationwide regression (R² = 0.81, 338 obs, 26 metros, 2011–2024 excl. 2020) to nowcast real GDP growth. QCEW inputs are nominal; the model was trained against BEA real (chained-dollar) GDP.
+        </p>
+      </div>
     </div>
 
     {/* Tabs */}
-    <div style={{ display: "flex", gap: 0, borderBottom: `1px solid ${P.border}`, background: "#fff", padding: "0 28px" }}>
-      {tabs.map(t => (
-        <button key={t.id} onClick={() => setTab(t.id)}
-          style={{ padding: "12px 20px", border: "none", background: "none", cursor: "pointer", fontSize: 13, fontWeight: tab === t.id ? 600 : 400, color: tab === t.id ? P.accent : P.main, borderBottom: tab === t.id ? `2px solid ${P.accent}` : "2px solid transparent", fontFamily: "'DM Sans', sans-serif", transition: "all 0.2s" }}>
-          {t.label}
-        </button>
-      ))}
+    <div style={{ borderBottom: `1px solid ${P.border}`, background: "#fff", padding: "0 20px" }}>
+      <div className="tab-bar-inner" style={{ display: "flex", gap: 0 }}>
+        {tabs.map(t => (
+          <button key={t.id} onClick={() => setTab(t.id)}
+            style={{ padding: "12px 20px", border: "none", background: "none", cursor: "pointer", fontSize: 13, fontWeight: tab === t.id ? 600 : 400, color: tab === t.id ? P.accent : P.main, borderBottom: tab === t.id ? `2px solid ${P.accent}` : "2px solid transparent", fontFamily: "'DM Sans', sans-serif", transition: "all 0.2s" }}>
+            {t.label}
+          </button>
+        ))}
+      </div>
     </div>
 
-    <div style={{ padding: "24px 28px 40px" }}>
+    <div className="layout-container">
       {/* ===== PREDICTIONS TAB ===== */}
       {tab === "predictions" && (
         <>
           {/* Summary stats */}
-          <div style={{ display: "flex", gap: 12, marginBottom: 24, flexWrap: "wrap" }}>
+          <div className="stat-row">
             <StatCard label="Model R²" value="0.81" sub="10-fold CV: 0.79" />
             <StatCard label="Training Data" value="338" sub="26 metros × 13 yrs" />
             <StatCard label="9-County Est." value={`${predictions[3].data.gdp_pred}%`} sub="real GDP growth" accent />
@@ -212,13 +216,15 @@ return (
           {/* MSA Predictions */}
           <div style={{ marginBottom: 28 }}>
             <h2 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 22, fontWeight: 400, margin: "0 0 16px" }}>MSA-Level Predictions</h2>
-            {predictions.map(p => (
-              <PredictionCard key={p.name} {...p} />
-            ))}
+            <div className="predictions-grid">
+              {predictions.map(p => (
+                <PredictionCard key={p.name} {...p} />
+              ))}
+            </div>
           </div>
 
           {/* National & Metro Comparisons */}
-          <div style={{ marginBottom: 28 }}>
+          <div style={{ marginBottom: 32 }}>
             <h2 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 22, fontWeight: 400, margin: "0 0 6px" }}>National & Metro Comparison</h2>
             <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.5, margin: "0 0 14px", lineHeight: 1.5 }}>
               Same model applied to Q3 2025 QCEW data for major metro primary counties.
@@ -297,7 +303,7 @@ return (
             </div>
           </div>
           <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, opacity: 0.5, marginTop: 8, lineHeight: 1.5 }}>
-            Sources: BLS QCEW Q3 2025 California release (Mar 17, 2026). All figures are actual published data. County-level GDP estimates are illustrative — the model is calibrated at the MSA level.
+            Sources: BLS QCEW Q3 2025 California release (Mar 17, 2026). All figures are actual published data. BEA GDP by County (through 2024, released Feb 2026). Model trained on 26 major US metros, 2011–2024 excluding pandemic year 2020. QCEW wages are nominal; GDP growth is real. This is a simplified two-variable model — actual BEA methodology incorporates additional data streams. Extreme wage growth (San Mateo 31.7%, SF 13.0%) pushes the model into out-of-sample territory; interpret with caution.
           </p>
         </>
       )}
@@ -370,7 +376,9 @@ return (
             Adjust the sliders to explore how changes in employment or wages would shift the GDP estimate. The baseline uses Q3 2025 QCEW data (Sep 2025 employment, Q3 2025 YoY wages).
           </p>
 
-          {/* Sliders */}
+          <div className="explorer-layout">
+          {/* Sliders - sticky sidebar on desktop */}
+          <div className="explorer-sidebar">
           <div style={{ background: "#fff", borderRadius: 12, border: `1px solid ${P.border}`, padding: "20px 24px", marginBottom: 20 }}>
             <div style={{ marginBottom: 20 }}>
               <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'DM Mono', monospace", fontSize: 12, marginBottom: 6 }}>
@@ -396,6 +404,17 @@ return (
             </div>
           </div>
 
+          {/* Reset button */}
+          {(emplAdj !== 0 || wageAdj !== 0) && (
+            <button onClick={() => { setEmplAdj(0); setWageAdj(0); }}
+              style={{ marginTop: 0, marginBottom: 16, padding: "8px 20px", borderRadius: 8, border: `1px solid ${P.border}`, background: "#fff", cursor: "pointer", fontFamily: "'DM Mono', monospace", fontSize: 12, color: P.main, width: "100%" }}>
+              ↩ Reset to baseline
+            </button>
+          )}
+          </div>
+
+          {/* Main content area */}
+          <div className="explorer-main">
           {/* Updated predictions */}
           {predictions.map(p => (
             <PredictionCard key={p.name} {...p} />
@@ -429,21 +448,17 @@ return (
               </BarChart>
             </ResponsiveContainer>
           </div>
-
-          {/* Reset button */}
-          {(emplAdj !== 0 || wageAdj !== 0) && (
-            <button onClick={() => { setEmplAdj(0); setWageAdj(0); }}
-              style={{ marginTop: 16, padding: "8px 20px", borderRadius: 8, border: `1px solid ${P.border}`, background: "#fff", cursor: "pointer", fontFamily: "'DM Mono', monospace", fontSize: 12, color: P.main }}>
-              ↩ Reset to baseline
-            </button>
-          )}
+          </div>
+          </div>
         </>
       )}
     </div>
 
     {/* Footer */}
-    <div style={{ padding: "20px 28px", borderTop: `1px solid ${P.border}`, fontFamily: "'DM Mono', monospace", fontSize: 10, opacity: 0.4, lineHeight: 1.6, background: "#fff" }}>
-      <b>Data sources:</b> BLS Quarterly Census of Employment and Wages, Q3 2025 California release (Mar 17, 2026). All county figures are actual published data. BEA GDP by County (through 2024, released Feb 2026). Model trained on 26 major US metros, 2011–2024 excluding pandemic year 2020. QCEW wages are nominal; GDP growth is real. This is a simplified two-variable model — actual BEA methodology incorporates additional data streams. Extreme wage growth (San Mateo 31.7%, SF 13.0%) pushes the model into out-of-sample territory; interpret with caution.
+    <div style={{ padding: "20px", borderTop: `1px solid ${P.border}`, fontFamily: "'DM Mono', monospace", fontSize: 10, opacity: 0.4, lineHeight: 1.6, background: "#fff" }}>
+      <div className="footer-inner">
+        <b>Data sources:</b> BLS Quarterly Census of Employment and Wages, Q3 2025 California release (Mar 17, 2026). All county figures are actual published data. BEA GDP by County (through 2024, released Feb 2026). Model trained on 26 major US metros, 2011–2024 excluding pandemic year 2020. QCEW wages are nominal; GDP growth is real. This is a simplified two-variable model — actual BEA methodology incorporates additional data streams. Extreme wage growth (San Mateo 31.7%, SF 13.0%) pushes the model into out-of-sample territory; interpret with caution.
+      </div>
     </div>
   </div>
 );
