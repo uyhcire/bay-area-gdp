@@ -86,6 +86,42 @@ const COMPARISON_METROS = [
   { name: "Maricopa, AZ", empl: 2274505, empl_g: -0.3, wage_g: 4.2, aww: 1419 },
   { name: "Pinal, AZ", empl: 79601, empl_g: 1.9, wage_g: 4.3, aww: 1159 },
 ]},
+{ name: "Boston", flag: "metro", note: "Boston-Cambridge-Newton MSA", counties: [
+  { name: "Middlesex, MA", empl: 897028, empl_g: -2.9, wage_g: 7.6, aww: 2221 },
+  { name: "Suffolk, MA", empl: 710299, empl_g: -0.6, wage_g: 4.2, aww: 2386 },
+  { name: "Norfolk, MA", empl: 345023, empl_g: -0.1, wage_g: 3.0, aww: 1557 },
+  { name: "Essex, MA", empl: 326411, empl_g: 0.0, wage_g: 2.3, aww: 1442 },
+  { name: "Plymouth, MA", empl: 196908, empl_g: 0.3, wage_g: 2.4, aww: 1319 },
+  { name: "Rockingham, NH", empl: 157887, empl_g: -0.2, wage_g: 3.2, aww: 1373 },
+  { name: "Strafford, NH", empl: 46439, empl_g: -1.1, wage_g: 3.8, aww: 1211 },
+]},
+{ name: "Washington DC", flag: "metro", note: "Washington-Arlington-Alexandria MSA", counties: [
+  { name: "District of Columbia", empl: 737319, empl_g: -3.1, wage_g: 5.7, aww: 2393 },
+  { name: "Fairfax, VA", empl: 629575, empl_g: -1.6, wage_g: 4.3, aww: 2108 },
+  { name: "Montgomery, MD", empl: 446216, empl_g: -3.4, wage_g: 3.7, aww: 1749 },
+  { name: "Prince George's, MD", empl: 329571, empl_g: -0.7, wage_g: 4.0, aww: 1471 },
+  { name: "Loudoun, VA", empl: 204208, empl_g: 2.5, wage_g: 3.8, aww: 1597 },
+  { name: "Arlington, VA", empl: 178289, empl_g: -1.5, wage_g: 8.9, aww: 2446 },
+  { name: "Prince William, VA", empl: 145889, empl_g: 1.3, wage_g: 1.3, aww: 1257 },
+  { name: "Frederick, MD", empl: 107177, empl_g: -1.2, wage_g: 2.9, aww: 1320 },
+  { name: "Alexandria, VA", empl: 80326, empl_g: -0.6, wage_g: 1.9, aww: 1742 },
+  { name: "Charles, MD", empl: 43006, empl_g: -1.1, wage_g: 1.3, aww: 1205 },
+]},
+{ name: "Atlanta", flag: "metro", note: "Atlanta-Sandy Springs-Alpharetta MSA", counties: [
+  { name: "Fulton, GA", empl: 940759, empl_g: -0.8, wage_g: 3.8, aww: 1879 },
+  { name: "Gwinnett, GA", empl: 390331, empl_g: 1.2, wage_g: 1.7, aww: 1267 },
+  { name: "Cobb, GA", empl: 380115, empl_g: -1.1, wage_g: 3.6, aww: 1456 },
+  { name: "DeKalb, GA", empl: 311672, empl_g: 0.6, wage_g: 3.9, aww: 1455 },
+  { name: "Clayton, GA", empl: 128984, empl_g: -0.3, wage_g: 3.2, aww: 1432 },
+  { name: "Forsyth, GA", empl: 90005, empl_g: 1.6, wage_g: 1.6, aww: 1244 },
+  { name: "Henry, GA", empl: 75198, empl_g: -2.6, wage_g: 2.0, aww: 1009 },
+  { name: "Cherokee, GA", empl: 73817, empl_g: -0.4, wage_g: 4.8, aww: 1070 },
+]},
+{ name: "Austin", flag: "metro", note: "Austin-Round Rock-Georgetown MSA", counties: [
+  { name: "Travis, TX", empl: 929910, empl_g: 2.8, wage_g: 6.2, aww: 1891 },
+  { name: "Williamson, TX", empl: 237559, empl_g: 2.2, wage_g: 4.7, aww: 1520 },
+  { name: "Hays, TX", empl: 98728, empl_g: 2.8, wage_g: 5.1, aww: 1092 },
+]},
 ];
 
 const SCATTER = [
