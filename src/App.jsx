@@ -68,9 +68,9 @@ const msaLabels = { "SF": "SF-Oakland-Berkeley", "SJ": "San Jose-Sunnyvale", "Ot
 function StatCard({ label, value, sub, accent }) {
 return (
 <div style={{ background: accent ? P.main : P.card, color: accent ? "#fff" : P.main, borderRadius: 12, padding: "18px 20px", border: accent ? "none" : `1px solid ${P.border}`, minWidth: 140, flex: 1 }}>
-<div style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: 1.2, opacity: 0.7, marginBottom: 4, fontFamily: "'DM Mono', monospace" }}>{label}</div>
+<div style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: 1.2, opacity: 0.7, marginBottom: 4, fontFamily: "'DM Mono', monospace" }}>{label}</div>
 <div style={{ fontSize: 28, fontWeight: 700, fontFamily: "'Instrument Serif', serif", lineHeight: 1.1 }}>{value}</div>
-{sub && <div style={{ fontSize: 11, opacity: 0.6, marginTop: 4, fontFamily: "'DM Mono', monospace" }}>{sub}</div>}
+{sub && <div style={{ fontSize: 12, opacity: 0.6, marginTop: 4, fontFamily: "'DM Mono', monospace" }}>{sub}</div>}
 </div>
 );
 }
@@ -82,20 +82,20 @@ return (
 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 12 }}>
 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
 <div style={{ width: 10, height: 10, borderRadius: 3, background: color }} />
-<span style={{ fontWeight: 600, fontSize: 15, fontFamily: "'Instrument Serif', serif", color: P.main }}>{name}</span>
+<span style={{ fontWeight: 600, fontSize: 16, fontFamily: "'Instrument Serif', serif", color: P.main }}>{name}</span>
 </div>
-<span style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.5 }}>{(data.employment / 1e6).toFixed(1)}M workers</span>
+<span style={{ fontFamily: "'DM Mono', monospace", fontSize: 12, opacity: 0.5 }}>{(data.employment / 1e6).toFixed(1)}M workers</span>
 </div>
 <div style={{ display: "flex", gap: 32, alignItems: "flex-end" }}>
 <div style={{ flex: 1 }}>
-<div style={{ display: "flex", gap: 16, marginBottom: 12, fontFamily: "'DM Mono', monospace", fontSize: 12 }}>
+<div style={{ display: "flex", gap: 16, marginBottom: 12, fontFamily: "'DM Mono', monospace", fontSize: 13 }}>
 <span>Empl: <b style={{ color: data.empl_growth >= 0 ? "#2d6a4f" : "#c1121f" }}>{data.empl_growth > 0 ? "+" : ""}{data.empl_growth}%</b></span>
 <span>Wages: <b style={{ color: "#2d6a4f" }}>+{data.wage_growth}%</b></span>
 </div>
 <div style={{ position: "relative", height: 8, background: "#eee", borderRadius: 4, overflow: "hidden" }}>
 <div style={{ position: "absolute", left: 0, top: 0, height: "100%", width: `${barW}%`, background: `linear-gradient(90deg, ${color}, ${color}88)`, borderRadius: 4, transition: "width 0.5s" }} />
 </div>
-<div style={{ display: "flex", justifyContent: "space-between", marginTop: 4, fontFamily: "'DM Mono', monospace", fontSize: 10, opacity: 0.5 }}>
+<div style={{ display: "flex", justifyContent: "space-between", marginTop: 4, fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.5 }}>
 <span>{data.gdp_low}%</span>
 <span>90% CI</span>
 <span>{data.gdp_high}%</span>
@@ -103,7 +103,7 @@ return (
 </div>
 <div style={{ textAlign: "right", minWidth: 80 }}>
 <div style={{ fontSize: 36, fontWeight: 700, color, fontFamily: "'Instrument Serif', serif", lineHeight: 1 }}>{data.gdp_pred}%</div>
-<div style={{ fontSize: 10, fontFamily: "'DM Mono', monospace", opacity: 0.5, marginTop: 2 }}>est. GDP growth</div>
+<div style={{ fontSize: 11, fontFamily: "'DM Mono', monospace", opacity: 0.5, marginTop: 2 }}>est. GDP growth</div>
 </div>
 </div>
 </div>
@@ -180,11 +180,11 @@ return (
     {/* Header */}
     <div style={{ background: P.main, padding: "32px 20px 24px", color: "#fff" }}>
       <div className="header-inner">
-        <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, textTransform: "uppercase", letterSpacing: 2, opacity: 0.5, marginBottom: 8 }}>QCEW → GDP Nowcast Model</div>
-        <h1 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 30, fontWeight: 400, margin: 0, lineHeight: 1.2 }}>
+        <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 12, textTransform: "uppercase", letterSpacing: 2, opacity: 0.5, marginBottom: 8 }}>QCEW → GDP Nowcast Model</div>
+        <h1 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 34, fontWeight: 400, margin: 0, lineHeight: 1.2 }}>
           Bay Area GDP Growth Estimate, 2025
         </h1>
-        <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.55, marginTop: 8, maxWidth: 580, lineHeight: 1.5 }}>
+        <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 12, opacity: 0.55, marginTop: 8, maxWidth: 620, lineHeight: 1.5 }}>
           BEA metro GDP for 2025 won't be published until Dec 2, 2026. This model uses Q3 2025 QCEW wage & employment data (released Mar 10, 2026) with a nationwide regression (R² = 0.81, 338 obs, 26 metros, 2011–2024 excl. 2020) to nowcast real GDP growth. QCEW inputs are nominal; the model was trained against BEA real (chained-dollar) GDP.
         </p>
       </div>
@@ -195,7 +195,7 @@ return (
       <div className="tab-bar-inner" style={{ display: "flex", gap: 0 }}>
         {tabs.map(t => (
           <button key={t.id} onClick={() => setTab(t.id)}
-            style={{ padding: "12px 20px", border: "none", background: "none", cursor: "pointer", fontSize: 13, fontWeight: tab === t.id ? 600 : 400, color: tab === t.id ? P.accent : P.main, borderBottom: tab === t.id ? `2px solid ${P.accent}` : "2px solid transparent", fontFamily: "'DM Sans', sans-serif", transition: "all 0.2s" }}>
+            style={{ padding: "12px 20px", border: "none", background: "none", cursor: "pointer", fontSize: 14, fontWeight: tab === t.id ? 600 : 400, color: tab === t.id ? P.accent : P.main, borderBottom: tab === t.id ? `2px solid ${P.accent}` : "2px solid transparent", fontFamily: "'DM Sans', sans-serif", transition: "all 0.2s" }}>
             {t.label}
           </button>
         ))}
@@ -215,7 +215,7 @@ return (
 
           {/* MSA Predictions */}
           <div style={{ marginBottom: 28 }}>
-            <h2 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 22, fontWeight: 400, margin: "0 0 16px" }}>MSA-Level Predictions</h2>
+            <h2 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 24, fontWeight: 400, margin: "0 0 16px" }}>MSA-Level Predictions</h2>
             <div className="predictions-grid">
               {predictions.map(p => (
                 <PredictionCard key={p.name} {...p} />
@@ -225,8 +225,8 @@ return (
 
           {/* National & Metro Comparisons */}
           <div style={{ marginBottom: 32 }}>
-            <h2 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 22, fontWeight: 400, margin: "0 0 6px" }}>National & Metro Comparison</h2>
-            <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.5, margin: "0 0 14px", lineHeight: 1.5 }}>
+            <h2 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 24, fontWeight: 400, margin: "0 0 6px" }}>National & Metro Comparison</h2>
+            <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 12, opacity: 0.5, margin: "0 0 14px", lineHeight: 1.5 }}>
               Same model applied to Q3 2025 QCEW data for major metro primary counties.
             </p>
             <div style={{ background: "#fff", borderRadius: 12, border: `1px solid ${P.border}`, overflow: "hidden" }}>
@@ -241,12 +241,12 @@ return (
                     background: isNational ? P.main + "08" : (i % 2 === 0 ? "#fff" : "#faf8f5"),
                   }}>
                     <div style={{ flex: 1.5 }}>
-                      <div style={{ fontWeight: isNational ? 700 : 500, fontSize: 14, fontFamily: "'Instrument Serif', serif", color: P.main }}>
+                      <div style={{ fontWeight: isNational ? 700 : 500, fontSize: 15, fontFamily: "'Instrument Serif', serif", color: P.main }}>
                         {isNational ? "🇺🇸 " : ""}{m.name}
                       </div>
-                      {m.note && <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, opacity: 0.4 }}>{m.note}</div>}
+                      {m.note && <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.4 }}>{m.note}</div>}
                     </div>
-                    <div style={{ flex: 1, display: "flex", gap: 16, fontFamily: "'DM Mono', monospace", fontSize: 11 }}>
+                    <div style={{ flex: 1, display: "flex", gap: 16, fontFamily: "'DM Mono', monospace", fontSize: 12 }}>
                       <span style={{ color: m.empl_g >= 0 ? "#2d6a4f" : "#c1121f" }}>
                         Empl {m.empl_g > 0 ? "+" : ""}{m.empl_g}%
                       </span>
@@ -261,26 +261,26 @@ return (
                       }}>
                         {gdp > 0 ? "+" : ""}{gdp.toFixed(1)}%
                       </div>
-                      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 9, opacity: 0.4 }}>est. GDP</div>
+                      <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, opacity: 0.4 }}>est. GDP</div>
                     </div>
                   </div>
                 );
               })}
             </div>
-            <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, opacity: 0.45, marginTop: 6, lineHeight: 1.5 }}>
+            <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.45, marginTop: 6, lineHeight: 1.5 }}>
               Metro proxied by primary county. Wage growth is Q3 2025 YoY (BLS). Employment: Q3 where published, otherwise Q1 2025 proxy.
             </p>
           </div>
 
           {/* County Breakdown */}
-          <h2 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 22, fontWeight: 400, margin: "0 0 16px" }}>County-Level QCEW Data (Q3 2025)</h2>
+          <h2 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 24, fontWeight: 400, margin: "0 0 16px" }}>County-Level QCEW Data (Q3 2025)</h2>
           <div style={{ background: "#fff", borderRadius: 12, border: `1px solid ${P.border}`, overflow: "hidden" }}>
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "'DM Mono', monospace", fontSize: 12 }}>
                 <thead>
                   <tr style={{ background: P.main, color: "#fff" }}>
                     {["County", "MSA", "Employment", "Empl Δ", "Wage Δ", "Avg Wkly Wage", "Est. GDP Δ"].map(h => (
-                      <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontWeight: 500, fontSize: 10, textTransform: "uppercase", letterSpacing: 1 }}>{h}</th>
+                      <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontWeight: 500, fontSize: 11, textTransform: "uppercase", letterSpacing: 1 }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -289,7 +289,7 @@ return (
                     <tr key={c.name} style={{ borderBottom: `1px solid ${P.border}`, background: i % 2 === 0 ? "#fff" : "#faf8f5" }}>
                       <td style={{ padding: "10px 12px", fontWeight: 600 }}>{c.name}</td>
                       <td style={{ padding: "10px 12px" }}>
-                        <span style={{ display: "inline-block", padding: "2px 8px", borderRadius: 4, fontSize: 10, fontWeight: 600, background: msaColors[c.msa] + "18", color: msaColors[c.msa] }}>{msaLabels[c.msa]}</span>
+                        <span style={{ display: "inline-block", padding: "2px 8px", borderRadius: 4, fontSize: 11, fontWeight: 600, background: msaColors[c.msa] + "18", color: msaColors[c.msa] }}>{msaLabels[c.msa]}</span>
                       </td>
                       <td style={{ padding: "10px 12px" }}>{(c.empl / 1000).toFixed(0)}K</td>
                       <td style={{ padding: "10px 12px", color: c.empl_g >= 0 ? "#2d6a4f" : "#c1121f", fontWeight: 600 }}>{c.empl_g > 0 ? "+" : ""}{c.empl_g}%</td>
@@ -302,7 +302,7 @@ return (
               </table>
             </div>
           </div>
-          <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, opacity: 0.5, marginTop: 8, lineHeight: 1.5 }}>
+          <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.5, marginTop: 8, lineHeight: 1.5 }}>
             Sources: BLS QCEW Q3 2025 California release (Mar 17, 2026). All figures are actual published data. BEA GDP by County (through 2024, released Feb 2026). Model trained on 26 major US metros, 2011–2024 excluding pandemic year 2020. QCEW wages are nominal; GDP growth is real. This is a simplified two-variable model — actual BEA methodology incorporates additional data streams. Extreme wage growth (San Mateo 31.7%, SF 13.0%) pushes the model into out-of-sample territory; interpret with caution.
           </p>
         </>
@@ -311,20 +311,20 @@ return (
       {/* ===== MODEL TAB ===== */}
       {tab === "model" && (
         <>
-          <h2 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 22, fontWeight: 400, margin: "0 0 8px" }}>Model: Predicted vs. Actual GDP Growth</h2>
-          <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.6, margin: "0 0 16px", lineHeight: 1.6 }}>
+          <h2 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 24, fontWeight: 400, margin: "0 0 8px" }}>Model: Predicted vs. Actual GDP Growth</h2>
+          <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 12, opacity: 0.6, margin: "0 0 16px", lineHeight: 1.6 }}>
             OLS regression on 338 metro-year observations (26 MSAs, 2011–2024 excl. 2020). Each dot is one metro in one year.
           </p>
 
           {/* Metro filter */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 16 }}>
             <button onClick={() => setHighlightMetro(null)}
-              style={{ padding: "4px 10px", borderRadius: 20, border: `1px solid ${!highlightMetro ? P.accent : P.border}`, background: !highlightMetro ? P.accent + "15" : "#fff", color: !highlightMetro ? P.accent : P.main, cursor: "pointer", fontSize: 11, fontFamily: "'DM Mono', monospace" }}>
+              style={{ padding: "5px 12px", borderRadius: 20, border: `1px solid ${!highlightMetro ? P.accent : P.border}`, background: !highlightMetro ? P.accent + "15" : "#fff", color: !highlightMetro ? P.accent : P.main, cursor: "pointer", fontSize: 12, fontFamily: "'DM Mono', monospace" }}>
               All metros
             </button>
             {["San Jose", "San Francisco", "New York", "Seattle", "Los Angeles", "Houston", "Austin", "Boston"].map(m => (
               <button key={m} onClick={() => setHighlightMetro(m === highlightMetro ? null : m)}
-                style={{ padding: "4px 10px", borderRadius: 20, border: `1px solid ${highlightMetro === m ? P.accent : P.border}`, background: highlightMetro === m ? P.accent + "15" : "#fff", color: highlightMetro === m ? P.accent : P.main, cursor: "pointer", fontSize: 11, fontFamily: "'DM Mono', monospace" }}>
+                style={{ padding: "5px 12px", borderRadius: 20, border: `1px solid ${highlightMetro === m ? P.accent : P.border}`, background: highlightMetro === m ? P.accent + "15" : "#fff", color: highlightMetro === m ? P.accent : P.main, cursor: "pointer", fontSize: 12, fontFamily: "'DM Mono', monospace" }}>
                 {m}
               </button>
             ))}
@@ -346,11 +346,11 @@ return (
           {/* Equation box */}
           <div style={{ display: "flex", gap: 12, marginTop: 20, flexWrap: "wrap" }}>
             <div style={{ flex: 2, minWidth: 280, background: "#fff", borderRadius: 12, border: `1px solid ${P.border}`, padding: 20 }}>
-              <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, textTransform: "uppercase", letterSpacing: 1, opacity: 0.5, marginBottom: 10 }}>Regression Equation (dependent var = real GDP growth)</div>
+              <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 12, textTransform: "uppercase", letterSpacing: 1, opacity: 0.5, marginBottom: 10 }}>Regression Equation (dependent var = real GDP growth)</div>
               <div style={{ fontFamily: "'Instrument Serif', serif", fontSize: 20, marginBottom: 16 }}>
                 GDP<sub>growth</sub> = <span style={{ color: P.accent }}>−0.554</span> + <span style={{ color: P.accent }}>0.663</span> × Empl<sub>Δ</sub> + <span style={{ color: P.accent }}>0.568</span> × Wage<sub>Δ</sub>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12, fontFamily: "'DM Mono', monospace", fontSize: 11 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12, fontFamily: "'DM Mono', monospace", fontSize: 12 }}>
                 <div><span style={{ opacity: 0.5 }}>Intercept</span><br /><b>−0.554</b><br /><span style={{ opacity: 0.4 }}>p &lt; 0.001</span></div>
                 <div><span style={{ opacity: 0.5 }}>β Employment</span><br /><b>0.663</b><br /><span style={{ opacity: 0.4 }}>p &lt; 0.001</span></div>
                 <div><span style={{ opacity: 0.5 }}>β Wages</span><br /><b>0.568</b><br /><span style={{ opacity: 0.4 }}>p &lt; 0.001</span></div>
@@ -362,7 +362,7 @@ return (
               <StatCard label="CV R²" value="0.79" sub="10-fold cross-val" />
             </div>
           </div>
-          <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, opacity: 0.5, marginTop: 12, lineHeight: 1.6 }}>
+          <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.5, marginTop: 12, lineHeight: 1.6 }}>
             Interpretation: A 1pp rise in QCEW employment growth maps to ~0.66pp additional real GDP growth; a 1pp rise in nominal wage growth maps to ~0.57pp. Both coefficients are highly significant. The model explains ~81% of the variance in metro real GDP growth using only these two nominal QCEW inputs. At extreme wage growth values (e.g. San Mateo's 31.7%), the linear relationship likely overstates real output gains — much of that comp growth reflects equity vesting and AI-sector pay inflation rather than proportional real output.
           </p>
         </>
@@ -371,8 +371,8 @@ return (
       {/* ===== SCENARIO EXPLORER TAB ===== */}
       {tab === "explorer" && (
         <>
-          <h2 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 22, fontWeight: 400, margin: "0 0 8px" }}>What-If Scenario Explorer</h2>
-          <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.6, margin: "0 0 20px", lineHeight: 1.6 }}>
+          <h2 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 24, fontWeight: 400, margin: "0 0 8px" }}>What-If Scenario Explorer</h2>
+          <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 12, opacity: 0.6, margin: "0 0 20px", lineHeight: 1.6 }}>
             Adjust the sliders to explore how changes in employment or wages would shift the GDP estimate. The baseline uses Q3 2025 QCEW data (Sep 2025 employment, Q3 2025 YoY wages).
           </p>
 
@@ -381,24 +381,24 @@ return (
           <div className="explorer-sidebar">
           <div style={{ background: "#fff", borderRadius: 12, border: `1px solid ${P.border}`, padding: "20px 24px", marginBottom: 20 }}>
             <div style={{ marginBottom: 20 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'DM Mono', monospace", fontSize: 12, marginBottom: 6 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'DM Mono', monospace", fontSize: 13, marginBottom: 6 }}>
                 <span>Employment growth adjustment</span>
                 <span style={{ fontWeight: 700, color: emplAdj >= 0 ? "#2d6a4f" : "#c1121f" }}>{emplAdj > 0 ? "+" : ""}{emplAdj.toFixed(1)}pp</span>
               </div>
               <input type="range" min={-3} max={3} step={0.1} value={emplAdj} onChange={e => setEmplAdj(+e.target.value)}
                 style={{ width: "100%", accentColor: P.main }} />
-              <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'DM Mono', monospace", fontSize: 9, opacity: 0.4 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'DM Mono', monospace", fontSize: 10, opacity: 0.4 }}>
                 <span>−3pp (contraction)</span><span>Baseline</span><span>+3pp (boom)</span>
               </div>
             </div>
             <div>
-              <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'DM Mono', monospace", fontSize: 12, marginBottom: 6 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'DM Mono', monospace", fontSize: 13, marginBottom: 6 }}>
                 <span>Wage growth adjustment</span>
                 <span style={{ fontWeight: 700, color: wageAdj >= 0 ? "#2d6a4f" : "#c1121f" }}>{wageAdj > 0 ? "+" : ""}{wageAdj.toFixed(1)}pp</span>
               </div>
               <input type="range" min={-5} max={10} step={0.1} value={wageAdj} onChange={e => setWageAdj(+e.target.value)}
                 style={{ width: "100%", accentColor: P.accent }} />
-              <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'DM Mono', monospace", fontSize: 9, opacity: 0.4 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "'DM Mono', monospace", fontSize: 10, opacity: 0.4 }}>
                 <span>−5pp (wage cuts)</span><span>Baseline</span><span>+10pp (tech surge)</span>
               </div>
             </div>
@@ -455,7 +455,7 @@ return (
     </div>
 
     {/* Footer */}
-    <div style={{ padding: "20px", borderTop: `1px solid ${P.border}`, fontFamily: "'DM Mono', monospace", fontSize: 10, opacity: 0.4, lineHeight: 1.6, background: "#fff" }}>
+    <div style={{ padding: "20px", borderTop: `1px solid ${P.border}`, fontFamily: "'DM Mono', monospace", fontSize: 11, opacity: 0.4, lineHeight: 1.6, background: "#fff" }}>
       <div className="footer-inner">
         <b>Data sources:</b> BLS Quarterly Census of Employment and Wages, Q3 2025 California release (Mar 17, 2026). All county figures are actual published data. BEA GDP by County (through 2024, released Feb 2026). Model trained on 26 major US metros, 2011–2024 excluding pandemic year 2020. QCEW wages are nominal; GDP growth is real. This is a simplified two-variable model — actual BEA methodology incorporates additional data streams. Extreme wage growth (San Mateo 31.7%, SF 13.0%) pushes the model into out-of-sample territory; interpret with caution.
       </div>
